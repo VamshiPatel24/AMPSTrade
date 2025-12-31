@@ -1,0 +1,55 @@
+<!doctype html>
+<html>
+<head>
+    <title>Trade</title>
+    <link rel="stylesheet" type="text/css" href="style.css">
+</head>
+<body class="hero-section">
+<center>
+    <h1> Trade Entry Site </h1>
+    <form id="trade_form" action="http://localhost:8080/submit-trade" method="POST" class="frm">
+
+        <label for="symbol">Symbol:</label>
+        <select id="symbol" name="symbol">
+            <option value="">Select a symbol</option>
+            <option value="AAPL">AAPL</option>
+            <option value="MSFT">MSFT</option>
+            <option value="GOOGL">GOOGL</option>
+            <option value="AMZN">AMZN</option>
+        </select> <br/><br/>
+
+        <label for="qty">Quantity:</label>
+        <input type="number" id="qty" name="quantity" placeholder="Enter quantity" required> <br/><br/>
+
+        <label for="venue">Venue:</label>
+        <select id="venue" name="venue">
+            <option value="">Select a venue</option>
+            <option value="NYSE">NYSE</option>
+            <option value="NASDAQ">NASDAQ</option>
+            <option value="LSE">LSE</option>
+            <option value="NSE">NSE</option>
+            <option value="BSE">BSE</option>
+        </select> <br/>
+        <label for="currency">Currency:</label>
+        <select id="currency" name="currency" required>
+            <option value="">Select a currency</option>
+            <option value="INR">INR</option>
+            <option value="USD">USD</option>
+            <option value="EUR">EUR</option>
+            <option value="JPY">JPY</option>
+            <option value="CAD">CAD</option>
+        </select> <br/><br/>
+        <label for ="acc"> Account id:</label>
+        <input type = "text" placeholder = "Account Id" id ="acc" name = "account"/>
+        <br/><br/>
+        <label for = "side"> Type: </label>
+        <select id="side" name="side">
+            <option value="">Select a Trade Type</option>
+            <option value="SELL">SELL</option>
+            <option value="BUY">BUY</option>
+        </select> <br/><br/>
+        <input type="submit" value="Submit Trade">
+    </form>
+</center>
+</body>
+</html>

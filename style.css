@@ -1,0 +1,90 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f9;
+    margin: 10;
+    padding: 0;
+}
+h1{
+    color: #fff;
+     text-shadow:  0 0 5px #ff9966,
+          0 0 10px #ff6633,
+          0 0 20px #ff3300,
+          0 0 30px #cc3300,
+          0 0 40px #993300;
+}
+/* Center the form nicely */
+.frm {
+    background-color: #ccc;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 20px 40px;
+    margin-top: 50px;
+    box-shadow: 0px 0px 8px #ff6633;
+    display: inline-block;
+    text-align: center;
+      opacity: 0.95;
+}
+.hero-section{
+ background-image: url('trade.jpeg');
+   background-size: cover;          /* Fill the container */
+   background-position: center;     /* Center the image */
+   background-repeat: no-repeat;    /* Don't repeat */
+   height: 500px;
+   color: black;
+   display: flex;
+   flex-direction: column;
+   justify-content: center;
+   align-items: center;
+   text-align: center;
+}
+/* Labels */
+label {
+    font-weight: bold;
+    margin-right: 10px;
+    display: inline-block;
+    width: 120px;
+    text-align: right;
+    color: #965822;
+}
+
+/* Inputs and dropdowns */
+input[type="number"],
+select {
+    padding: 6px 10px;
+    margin: 8px 0;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    width: 200px;
+    font-size: 14px;
+}
+
+/* Add hover effect */
+input[type="number"]:hover,
+select:hover {
+    border-color: #007bff;
+}
+
+/* Optional: style the form container */
+center {
+    text-align: center;
+}
+
+input[type="submit"] {
+  background-color: #00f;
+  color: #fff;
+  font-size: 20px;           /* Changed from text-size to font-size */
+  padding: 8px 10px;         /* Added horizontal padding */
+  border-radius: 8px;
+  font-weight: 600;          /* Changed from text-weight, removed px */
+  border: none;
+  box-shadow: 0 0 5px #666;
+  cursor: pointer;           /* Added pointer cursor */
+  transition: all 0.3s ease; /* Smooth hover transition */
+}
+
+input[type="submit"]:hover { /* Removed space after : */
+  background-color: #10ff10;
+  color: #fff;
+  transform: translateY(-2px); /* Added subtle lift effect */
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2); /* Enhanced shadow on hover */
+}
