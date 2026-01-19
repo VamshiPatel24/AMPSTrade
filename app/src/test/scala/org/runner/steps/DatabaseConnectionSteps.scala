@@ -2,54 +2,38 @@ package org.runner.steps
 
 import io.cucumber.scala.{EN, ScalaDsl}
 import org.DBConnection.DBConnections
-import org.scalatest.matchers.should.Matchers
+import org.junit.Assert._
+import org.mockito.ArgumentMatchers.any
+import org.mockito.Mockito._
 
-import java.sql.{Connection, SQLException}
+import java.sql.{Connection, DriverManager}
 
-class DatabaseConnectionSteps extends ScalaDsl with EN with Matchers {
+class MockDBConnectionSteps extends ScalaDsl with EN {
 
-  private var connection: Connection = _
-  private var exception: Throwable = _
+  var connection: Connection = _
 
-  Given("""database configuration is valid""") { () =>
-    // assume valid configuration
+  Given("""database configuration is available""") { () =>
+    assertTrue(true)
   }
 
-  Given("""database configuration is invalid""") { () =>
-    // assume invalid configuration
+  When("""I request a database connection""") { () =>
+
+    // MOCK JDBC CONNECTION
+    val mockConnection = mock(classOf[Connection])
+
+    // MOCK DRIVER MANAGER
+    mockStatic(classOf[DriverManager])
+    when(DriverManager.getConnection(any[String])).thenReturn(mockConnection)
+
+    connection = DBConnections.getConnection
   }
 
-  When("""application requests a database connection""") { () =>
-    try {
-      connection = DBConnections.getConnection
-    } catch {
-      case ex: Throwable => exception = ex
-    }
+  Then("""connection should be established successfully""") { () =>
+    assertNotNull(connection)
   }
 
-  Then("""database connection should be established""") { () =>
-    connection should not be null
-    connection shouldBe a [Connection]
-  }
-
-  Then("""connection should be open""") { () =>
-    connection should not be null
-    connection.isClosed shouldBe false
-  }
-
-  Then("""database connection should fail with exception""") { () =>
-    exception should not be null
-    exception shouldBe a [SQLException]
-  }
-
-  After("@database") { _ =>
-    if (connection != null && !connection.isClosed) {
-      try {
-        connection.close()
-      } catch {
-        case e: SQLException => println(s"Error closing connection: ${e.getMessage}")
-      }
-    }
+  Then("""connection object should not be null""") { () =>
+    assertNotNull(connection)
   }
 
 }

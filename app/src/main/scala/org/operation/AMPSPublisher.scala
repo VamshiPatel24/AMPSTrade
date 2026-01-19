@@ -3,24 +3,31 @@ package org.operation
 import com.crankuptheamps.client.Client
 
 object AMPSPublisher {
-
-  private val client = new Client("ScalaPublisher")
+  private var client: Option[Client] = None
 
   def connect(host: String = "192.168.20.60", port: Int = 9007): Unit = {
-    client.connect(s"tcp://$host:$port/amps/json")
-    client.logon()
+    disconnect() // Clean up first
+    val newClient = new Client("ScalaPublisher")
+    newClient.connect(s"tcp://$host:$port/amps/json")
+    newClient.logon()
+    client = Some(newClient)
   }
 
   def publish(topic: String, jsonData: String): Unit = {
-    if(!topic.trim.isEmpty) {
-      client.publish(topic, jsonData)
-      println(s"Published JSON to AMPS topic '$topic'")
+    if (topic.trim.isEmpty) {
+      throw new IllegalArgumentException("topic should not be empty")
     }
-    else throw new Exception("topic should not be empty")
+    client match {
+      case Some(c) => c.publish(topic, jsonData)
+      case None => throw new IllegalStateException("Not connected to AMPS")
+    }
   }
 
   def disconnect(): Unit = {
-    client.disconnect()
-    client.close()
+    client.foreach { c =>
+      try { c.disconnect() } catch { case _: Exception => }
+      try { c.close() } catch { case _: Exception => }
+    }
+    client = None
   }
 }
