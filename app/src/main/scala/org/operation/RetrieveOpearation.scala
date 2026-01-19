@@ -7,16 +7,19 @@ import java.sql.SQLException
 
 object RetrieveOperation extends App {
 
-  val logger = LoggerFactory.getLogger(getClass)
+  private val logger = LoggerFactory.getLogger(getClass)
    if (DBConnections.getConnection != null) {
 
     logger.info("Connection Established")
-    val js: JsValue = ConvertToJson().toJsonList
-    val prettyJson = Json.prettyPrint(js)
+
     AMPSPublisher.connect()
      while(true) {
-       Thread.sleep(5000)
-       AMPSPublisher.publish("trades.raw", prettyJson)
+       if (Statements.getData) {
+         Thread.sleep(20000)
+         val js: JsValue = ConvertToJson().toJsonList
+         val prettyJson = Json.prettyPrint(js)
+         AMPSPublisher.publish("trades.raw", prettyJson)
+       }
      }
   }
    else throw new SQLException("Connection not established")

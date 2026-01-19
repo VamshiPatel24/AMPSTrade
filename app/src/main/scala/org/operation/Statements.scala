@@ -3,14 +3,12 @@ package org.operation
 import org.DBConnection.DBConnections
 
 object Statements {
-  def getData(): Unit = {
+
+  def getData(): Boolean = {
     val stmt = DBConnections.getConnection.createStatement()
     val rs = stmt.executeQuery(SelectQuery.records)
-    while (rs.next) {
-      for (i <- 1 to 20)
-        print(rs.getString(i) + " ")
-        println
-    }
+    if (rs.next()) true else false
+
   }
 
   def getTradeData: List[List[String]] = {
@@ -28,7 +26,8 @@ object Statements {
   }
   def insertTrade(order_id: String, execution_id: String, symbol: String, quantity: Int,
                   venue: String, currency: String, account: String, side: String): Unit = {
-   val ps = DBConnections.getConnection.prepareStatement(SelectQuery.insert)
+    val con =  DBConnections.getConnection
+   val ps =con.prepareStatement(SelectQuery.insert)
     ps.setString(1,order_id)
     ps.setString(2,execution_id)
     ps.setString(3,symbol)
@@ -38,6 +37,8 @@ object Statements {
     ps.setString(7,account)
     ps.setString(8,side)
     ps.executeUpdate()
+    con.commit()
     println("Trade inserted")
   }
+
 }

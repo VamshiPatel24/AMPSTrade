@@ -6,7 +6,7 @@ object AMPSPublisher {
 
   private val client = new Client("ScalaPublisher")
 
-  def connect(host: String = "192.168.20.111", port: Int = 9007): Unit = {
+  def connect(host: String = "192.168.20.60", port: Int = 9007): Unit = {
     client.connect(s"tcp://$host:$port/amps/json")
     client.logon()
   }
@@ -14,7 +14,7 @@ object AMPSPublisher {
   def publish(topic: String, jsonData: String): Unit = {
     if(!topic.trim.isEmpty) {
       client.publish(topic, jsonData)
-      println(s"✔ Published JSON to AMPS topic '$topic'")
+      println(s"Published JSON to AMPS topic '$topic'")
     }
     else throw new Exception("topic should not be empty")
   }
