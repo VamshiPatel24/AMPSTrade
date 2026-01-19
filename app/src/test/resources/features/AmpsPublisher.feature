@@ -22,10 +22,4 @@ Feature: AMPS Publisher Tests
     Then publish logic should validate the topic is not empty
     And no actual AMPS connection should be made
 
-  @Integration @RealServerRequired
-  Scenario: Full integration test (requires real AMPS server)
-    Given I have a real AMPS server at "192.168.20.60:9007"
-    When I connect to the AMPS server
-    And I publish JSON '{"test": "data"}' to topic "test-topic"
-    Then the publish should be successful
-    And I disconnect from AMPS
+

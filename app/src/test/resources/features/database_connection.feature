@@ -1,11 +1,19 @@
-Feature: Database Connection
+# src/test/resources/features/DatabaseConnection.feature
+Feature: Database Connection Tests
 
-  Scenario: Verify database connection is successful
-    Given database configuration is available
-    When I request a database connection
-    Then connection should be established successfully
+  Scenario: Successful connection
+    Given database host is "localhost"
+    And database name is "TestDB"
+    And database user is "admin"
+    And database password is "password123"
+    When I try to connect to the database
+    Then connection should be successful
 
-#  Scenario: Verify connection is not null
-#    Given database configuration is available
-#    When I request a database connection
-#    Then connection object should not be null
+  Scenario: Failed connection with wrong host
+    Given database host is "wrong-host"
+    And database name is "TestDB"
+    And database user is "admin"
+    And database password is "password123"
+    When I try to connect to the database
+    Then connection should fail
+    And error should contain "Connection failed"

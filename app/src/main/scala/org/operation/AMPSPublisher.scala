@@ -5,7 +5,7 @@ import com.crankuptheamps.client.Client
 object AMPSPublisher {
   private var client: Option[Client] = None
 
-  def connect(host: String = "192.168.20.60", port: Int = 9007): Unit = {
+  def connect(host: String = "192.168.0.104", port: Int = 9007): Unit = {
     disconnect() // Clean up first
     val newClient = new Client("ScalaPublisher")
     newClient.connect(s"tcp://$host:$port/amps/json")

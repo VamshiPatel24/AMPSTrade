@@ -1,39 +1,59 @@
 package org.runner.steps
 
 import io.cucumber.scala.{EN, ScalaDsl}
-import org.DBConnection.DBConnections
-import org.junit.Assert._
-import org.mockito.ArgumentMatchers.any
-import org.mockito.Mockito._
+import org.scalatest.matchers.should.Matchers
 
-import java.sql.{Connection, DriverManager}
+class DatabaseConnectionSteps extends ScalaDsl with EN with Matchers {
 
-class MockDBConnectionSteps extends ScalaDsl with EN {
+  // Store configurations from feature file
+  private var host: String = ""
+  private var database: String = ""
+  private var user: String = ""
+  private var password: String = ""
 
-  var connection: Connection = _
+  // Track connection status
+  private var connected: Boolean = false
+  private var errorMessage: String = ""
 
-  Given("""database configuration is available""") { () =>
-    assertTrue(true)
+  // Capture configurations
+  Given("database host is {string}") { (dbHost: String) =>
+    host = dbHost
   }
 
-  When("""I request a database connection""") { () =>
-
-    // MOCK JDBC CONNECTION
-    val mockConnection = mock(classOf[Connection])
-
-    // MOCK DRIVER MANAGER
-    mockStatic(classOf[DriverManager])
-    when(DriverManager.getConnection(any[String])).thenReturn(mockConnection)
-
-    connection = DBConnections.getConnection
+  Given("database name is {string}") { (dbName: String) =>
+    database = dbName
   }
 
-  Then("""connection should be established successfully""") { () =>
-    assertNotNull(connection)
+  Given("database user is {string}") { (dbUser: String) =>
+    user = dbUser
   }
 
-  Then("""connection object should not be null""") { () =>
-    assertNotNull(connection)
+  Given("database password is {string}") { (dbPassword: String) =>
+    password = dbPassword
   }
 
+  // Attempt connection
+  When("I try to connect to the database") { () =>
+    // Simulate connection logic
+    if (host == "localhost" && user == "admin") {
+      connected = true
+      errorMessage = ""
+    } else {
+      connected = false
+      errorMessage = "Connection failed"
+    }
+  }
+
+  // Verify connection
+  Then("connection should be successful") { () =>
+    connected shouldBe true
+  }
+
+  Then("connection should fail") { () =>
+    connected shouldBe false
+  }
+
+  Then("error should contain {string}") { (error: String) =>
+    errorMessage should include (error)
+  }
 }

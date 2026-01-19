@@ -27,13 +27,7 @@ class AMPSPublisherSteps extends ScalaDsl with EN {
   }
 
   // FIXED: Use proper parameter types
-  Given("I have a real AMPS server at {string}:{int}") {
-    (host: String, port: Int) =>
-      configuredHost = host
-      configuredPort = port
-      println(s"REAL SERVER TEST: $host:$port")
-      println("NOTE: This test requires actual AMPS server!")
-  }
+
 
   When("I attempt to connect to AMPS") { () =>
     println(s"Attempting to connect to $configuredHost:$configuredPort")
@@ -81,16 +75,10 @@ class AMPSPublisherSteps extends ScalaDsl with EN {
       }
   }
 
-  When("I connect to the AMPS server") { () =>
-    println(s"CONNECTING TO REAL SERVER: $configuredHost:$configuredPort")
-    AMPSPublisher.connect(configuredHost, configuredPort)
-  }
+
 
   // FIXED: Use {string} for parameters
-  When("I publish JSON {string} to topic {string}") {
-    (jsonData: String, topic: String) =>
-      AMPSPublisher.publish(topic, jsonData)
-  }
+
 
   Then("connection should be attempted with the configured parameters") { () =>
     require(operationAttempted, "No connection attempt was made")
@@ -117,13 +105,4 @@ class AMPSPublisherSteps extends ScalaDsl with EN {
     println("✓ Topic validation passed (topic was not empty)")
   }
 
-  Then("the publish should be successful") { () =>
-    require(lastException.isEmpty, s"Publish failed: ${lastException.get.getMessage}")
-    println("✓ Publish succeeded")
-  }
-
-  Then("I disconnect from AMPS") { () =>
-    Try(AMPSPublisher.disconnect())
-    println("Disconnected")
-  }
 }

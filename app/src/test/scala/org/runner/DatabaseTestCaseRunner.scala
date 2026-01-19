@@ -5,7 +5,7 @@ import org.junit.runner.RunWith
 
 @RunWith(classOf[Cucumber])
 @CucumberOptions(
-  features = Array("src/test/resources/features/AmpsPublisher.feature"),
+  features = Array("src/test/resources/features"),
   glue = Array("org.runner.steps"),  // Fixed: Changed from org.example.bdd.steps
   plugin = Array(
     "pretty",
